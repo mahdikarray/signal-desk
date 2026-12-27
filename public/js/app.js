@@ -18,6 +18,7 @@ import {
 } from './views.js';
 
 const LS_KEY = 'signal_desk_local_state_v1';
+const LS_PROFILE_KEY = 'signal_desk_local_profile_v1';
 const VALID_ROUTES = new Set(['today', 'forecast', 'feed', 'models', 'repos', 'videos', 'sources']);
 
 const app = {
@@ -296,12 +297,12 @@ function bindViewHandlers(root, route) {
     });
   });
 
-  // Static fallback Markdown / JSON download if offline
+  // Static fallback Markdown / JSON download if offline or on GitHub Pages
   if (app.offlineMode) {
     root.querySelectorAll('[data-export-md]').forEach((a) => {
       a.addEventListener('click', (ev) => {
         ev.preventDefault();
-        downloadClientJson(app.digest, `signal-desk-${app.digest.editionDate}.json`);
+        downloadClientText(buildClientMarkdown(app.digest), `signal-desk-${app.digest.editionDate}.md`, 'text/markdown;charset=utf-8');
       });
     });
     root.querySelectorAll('[data-export-json]').forEach((a) => {
@@ -659,12 +660,54 @@ function bindViewHandlers(root, route) {
 }
 
 function downloadClientJson(obj, filename) {
-  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  downloadClientText(JSON.stringify(obj, null, 2), filename, 'application/json');
+}
+
+function downloadClientText(text, filename, mime) {
+  const blob = new Blob([text], { type: mime });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function buildClientMarkdown(digest) {
+  const lines = [
+    `# Signal Desk — Daily Tech Briefing (${digest.editionDate})`,
+    '',
+    `Updated: ${digest.updatedAt} · Live sources: ${digest.liveSourceCount}/${digest.totalSourceCount}`,
+    `Stories: ${digest.stories.length} · Videos: ${digest.videos.length} · Repos & Skills: ${digest.repos.length}`,
+    '',
+    '## Web Dev Pulse',
+    `**${digest.webDevPulse.verdict}** — ${digest.webDevPulse.summary}`,
+    '',
+    '## AI Model Tracker',
+    '| Model | Lab | AA v5.1 | Input | Output | Context |',
+    '| --- | --- | ---: | ---: | ---: | --- |',
+    ...digest.models.map((m) => `| ${m.name} | ${m.lab} | ${m.aaIndex ?? '—'} | ${m.inputPrice ?? '—'} | ${m.outputPrice ?? '—'} | ${m.context} |`),
+    ''
+  ];
+  for (const [key, label] of [['ai', 'AI Models'], ['it', 'IT & Security'], ['web', 'Web Dev'], ['tech', 'New Tech'], ['research', 'Research']]) {
+    lines.push(`## ${label}`);
+    for (const s of digest.stories.filter((x) => x.category === key).slice(0, 12)) {
+      lines.push(`- [${s.title}](${s.url}) — *${s.source}* (${s.publishedAt.slice(0, 10)})`);
+    }
+    lines.push('');
+  }
+  lines.push('## Active AI Provider Deals');
+  for (const d of digest.deals || []) {
+    lines.push(`- **${d.provider} — ${d.title}** (${d.window}): ${d.summary}`);
+  }
+  lines.push('', '## Underground & Early Radar');
+  for (const u of digest.underground || []) {
+    lines.push(`- [${u.name}](${u.url}) [${u.category}] — ${u.whyFuture}`);
+  }
+  if (digest.careerProfile) {
+    lines.push('', `## Career Forecast (${digest.careerProfile.name})`, digest.careerProfile.summary || '');
+    for (const a of digest.careerProfile.weeklyActions || []) lines.push(`- [ ] **${a.title}** — ${a.detail}`);
+  }
+  return `${lines.join('\n')}\n`;
 }
 
 async function markStoryRead(id, read) {
@@ -890,6 +933,12 @@ function wireChrome() {
     document.getElementById('topbar')?.classList.toggle('scrolled', window.scrollY > 4);
   }, { passive: true });
 
+  document.getElementById('footer-export-md')?.addEventListener('click', (ev) => {
+    if (!app.offlineMode || !app.digest) return;
+    ev.preventDefault();
+    downloadClientText(buildClientMarkdown(app.digest), `signal-desk-${app.digest.editionDate}.md`, 'text/markdown;charset=utf-8');
+  });
+
   document.getElementById('refresh-btn')?.addEventListener('click', () => refreshFeeds(false));
   document.getElementById('mobile-refresh-btn')?.addEventListener('click', () => {
     document.getElementById('mobile-nav-sheet').hidden = true;
@@ -957,10 +1006,12 @@ function wireChrome() {
       return;
     }
     if (app.offlineMode) {
-      app.digest.careerProfile = { ...parsed, isTemplate: false, sourceFile: 'browser localStorage' };
+      const savedProf = { ...parsed, isTemplate: false, sourceFile: 'browser localStorage' };
+      try { localStorage.setItem(LS_PROFILE_KEY, JSON.stringify(savedProf)); } catch { /* ignore quota */ }
+      app.digest.careerProfile = savedProf;
       closeProfileModal();
       renderCurrent();
-      toast('Profile updated locally in browser');
+      toast('Profile saved in your browser');
       return;
     }
     const res = await fetch('/api/profile', {
@@ -981,7 +1032,16 @@ function wireChrome() {
   });
 
   document.getElementById('profile-reset-btn')?.addEventListener('click', async () => {
-    if (app.offlineMode) return toast('Start npm start to reset template');
+    if (app.offlineMode) {
+      try { localStorage.removeItem(LS_PROFILE_KEY); } catch { /* ignore */ }
+      if (window.__SIGNAL_DESK_SEED__?.careerProfile) {
+        app.digest.careerProfile = window.__SIGNAL_DESK_SEED__.careerProfile;
+      }
+      closeProfileModal();
+      renderCurrent();
+      toast('Reset to template profile');
+      return;
+    }
     const res = await fetch('/api/profile', { method: 'DELETE' });
     if (res.ok) {
       const data = await res.json();
@@ -1063,7 +1123,9 @@ async function boot() {
   wireChrome();
 
   try {
-    if (location.protocol === 'file:') throw new Error('static file');
+    if (location.protocol === 'file:' || location.hostname.endsWith('.github.io')) {
+      throw new Error('static host');
+    }
     const [digestRes, stateRes, sourcesRes, editionsRes] = await Promise.all([
       fetch('/api/digest'),
       fetch('/api/state'),
@@ -1079,20 +1141,32 @@ async function boot() {
     app.offlineMode = false;
   } catch {
     app.offlineMode = true;
-    app.digest = window.__SIGNAL_DESK_SEED__ || null;
+    const seed = window.__SIGNAL_DESK_SEED__ || null;
+    app.digest = seed ? { ...seed } : null;
     if (app.digest) {
+      try {
+        const localProf = JSON.parse(localStorage.getItem(LS_PROFILE_KEY) || 'null');
+        if (localProf && typeof localProf === 'object' && localProf.name) {
+          app.digest.careerProfile = localProf;
+        }
+      } catch { /* ignore invalid localStorage */ }
       app.selectedEdition = app.digest.editionDate;
       app.editions = [app.digest.editionDate];
       app.sources = app.digest.sourceStatus.map((s) => ({
         id: s.id,
         name: s.name,
         type: s.type,
-        description: `${s.count} items captured in saved snapshot.`,
+        description: `${s.count} items captured in daily snapshot.`,
         enabled: true
       }));
     }
     app.state = { ...app.state, ...loadLocalFallbackState() };
-    setBanner('Showing saved snapshot (Dec 27, 2026). Run npm start for live feed refreshes and custom sources.');
+    const snapDate = app.digest?.editionDate || 'latest';
+    setBanner(
+      location.hostname.endsWith('.github.io')
+        ? `Live daily edition (${snapDate}), rebuilt automatically at 07:00 UTC. Bookmarks, theme, and custom profile save locally in your browser.`
+        : `Showing saved snapshot (${snapDate}). Run npm start for live refreshes and custom sources.`
+    );
   }
 
   applyTheme();

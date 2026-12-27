@@ -2,6 +2,8 @@
 
 > **Zero-dependency, zero-API-key daily developer intelligence desk.**
 > One calm, fast, self-hosted web app combining IT/security news, AI model pricing & deals, web dev, emerging tech, live YouTube feeds, creator directories, GitHub Trending agent skills, underground radar, and a **bring-your-own-profile Career Forecast**.
+>
+> **[Open Live Demo (GitHub Pages)](https://mahdikarray.github.io/signal-desk/)** — automatically rebuilt daily at 07:00 UTC with fresh live feeds. Bookmarks, theme, and custom profile edits save in your browser (`localStorage`).
 
 ![Signal Desk Today View](./docs/today.jpg)
 
