@@ -68,7 +68,8 @@ signal-desk/
 ├── server.mjs              # Lightweight local HTTP API + static server
 ├── public/                 # Modular ES-module SPA, SVG charts, light/dark CSS tokens
 ├── tests/                  # Built-in node:test unit tests
-├── docs/                   # Screenshots + optional GitHub Actions templates (docs/workflows/)
+├── .github/workflows/      # CI tests + optional daily refresh workflow
+├── docs/                   # Screenshots for README
 ├── Dockerfile
 └── docker-compose.yml
 ```
