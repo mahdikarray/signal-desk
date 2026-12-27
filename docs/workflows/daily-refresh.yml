@@ -1,0 +1,27 @@
+name: Daily Refresh Preview
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run live feed collector
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run refresh
+      - name: Upload daily edition artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: signal-desk-edition
+          path: |
+            data/digest.json
+            data/editions/*.json
+          retention-days: 14

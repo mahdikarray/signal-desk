@@ -1,0 +1,172 @@
+[
+  {
+    "id": "hn",
+    "name": "Hacker News",
+    "type": "hn",
+    "category": "it",
+    "enabled": true,
+    "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+    "description": "Top engineering, systems, AI, and web links ranked by HN."
+  },
+  {
+    "id": "lobsters",
+    "name": "Lobsters",
+    "type": "lobsters",
+    "category": "web",
+    "enabled": true,
+    "url": "https://lobste.rs/hottest.json",
+    "description": "Curated software engineering and programming stories."
+  },
+  {
+    "id": "devto",
+    "name": "Dev.to",
+    "type": "devto",
+    "category": "web",
+    "enabled": true,
+    "url": "https://dev.to/api/articles?top=7&per_page=18",
+    "description": "Practical web dev, TypeScript, CSS, React, and AI workflow posts."
+  },
+  {
+    "id": "techcrunch-ai",
+    "name": "TechCrunch AI",
+    "type": "rss",
+    "category": "ai",
+    "enabled": true,
+    "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "description": "AI model launches, funding, product shifts, and policy."
+  },
+  {
+    "id": "simonw",
+    "name": "Simon Willison",
+    "type": "atom",
+    "category": "ai",
+    "enabled": true,
+    "url": "https://simonwillison.net/atom/everything/",
+    "description": "Field notes on LLMs, coding agents, tools, and benchmarks."
+  },
+  {
+    "id": "bleeping",
+    "name": "BleepingComputer",
+    "type": "rss",
+    "category": "it",
+    "enabled": true,
+    "url": "https://www.bleepingcomputer.com/feed/",
+    "description": "Cybersecurity breaches, patches, outages, and threat intel."
+  },
+  {
+    "id": "arstechnica",
+    "name": "Ars Technica",
+    "type": "rss",
+    "category": "tech",
+    "enabled": true,
+    "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+    "description": "Chips, cloud infrastructure, quantum, robotics, and IT policy."
+  },
+  {
+    "id": "theverge",
+    "name": "The Verge",
+    "type": "atom",
+    "category": "tech",
+    "enabled": true,
+    "url": "https://www.theverge.com/rss/index.xml",
+    "description": "Consumer tech, hardware releases, platforms, and industry news."
+  },
+  {
+    "id": "arxiv-ai",
+    "name": "arXiv cs.AI",
+    "type": "arxiv",
+    "category": "research",
+    "enabled": true,
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=10",
+    "description": "Latest artificial intelligence research preprints."
+  },
+  {
+    "id": "gh-trending",
+    "name": "GitHub Trending",
+    "type": "github-trending",
+    "category": "repos",
+    "enabled": true,
+    "url": "https://github.com/trending?since=daily",
+    "description": "Fastest-rising repositories on GitHub today."
+  },
+  {
+    "id": "yt-fireship",
+    "name": "Fireship",
+    "type": "youtube",
+    "category": "videos",
+    "enabled": true,
+    "channelId": "UCsBjURrPoezykLs9EqgamOA",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA",
+    "description": "High-signal tech, AI, and web dev news in minutes."
+  },
+  {
+    "id": "yt-ai-explained",
+    "name": "AI Explained",
+    "type": "youtube",
+    "category": "videos",
+    "enabled": true,
+    "channelId": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
+    "description": "Deep analysis of frontier AI model releases and benchmarks."
+  },
+  {
+    "id": "yt-traversy",
+    "name": "Traversy Media",
+    "type": "youtube",
+    "category": "videos",
+    "enabled": true,
+    "channelId": "UC29ju8bIPH5as8OGnQzwJyA",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC29ju8bIPH5as8OGnQzwJyA",
+    "description": "Web development fundamentals, modern frameworks, and AI coding."
+  },
+  {
+    "id": "yt-theo",
+    "name": "Theo - t3.gg",
+    "type": "youtube",
+    "category": "videos",
+    "enabled": true,
+    "channelId": "UCbRP3c757lWg9M-U7TyEkXA",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA",
+    "description": "Web ecosystem takes, TypeScript, React, and developer tools."
+  },
+  {
+    "id": "yt-twominute",
+    "name": "Two Minute Papers",
+    "type": "youtube",
+    "category": "videos",
+    "enabled": true,
+    "channelId": "UCbfYPyITQ-7l4upoX8nvctg",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg",
+    "description": "Visual breakdowns of AI research, simulation, and robotics papers."
+  },
+  {
+    "id": "yt-primeagen",
+    "name": "ThePrimeagen",
+    "type": "youtube",
+    "category": "videos",
+    "enabled": true,
+    "channelId": "UC8ENHE5xdFSwx71u3fDH5Xw",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8ENHE5xdFSwx71u3fDH5Xw",
+    "description": "Systems engineering, performance, developer tools, and AI coding takes."
+  },
+  {
+    "id": "yt-syntax",
+    "name": "Syntax",
+    "type": "youtube",
+    "category": "videos",
+    "enabled": true,
+    "channelId": "UCyU5wkjgQYGRB0hIHMwm2Sg",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyU5wkjgQYGRB0hIHMwm2Sg",
+    "description": "Full-stack TypeScript, CSS, frameworks, and modern web tooling."
+  },
+  {
+    "id": "yt-karpathy",
+    "name": "Andrej Karpathy",
+    "type": "youtube",
+    "category": "videos",
+    "enabled": true,
+    "channelId": "UCXUPKJO5MZQN11PqgIvyuvQ",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ",
+    "description": "Deep first-principles walkthroughs of LLMs, neural nets, and AI coding."
+  }
+]

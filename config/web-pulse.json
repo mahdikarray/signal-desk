@@ -1,0 +1,26 @@
+{
+  "verdict": "Not dead — shifted up one layer",
+  "summary": "AI erased repetitive boilerplate, not web engineering. Demand moved into architecture, React 19 + React Compiler defaults, server-first RSC vs lean Vite/Rolldown SPAs, runtime speed with Bun, and verifying AI-generated technical debt and security bugs.",
+  "pillars": [
+    {
+      "area": "React & Compiler",
+      "status": "Baseline",
+      "note": "Automatic memoization removes most manual useMemo/useCallback boilerplate."
+    },
+    {
+      "area": "Next.js RSC vs SPAs",
+      "status": "Split",
+      "note": "Next.js leads SEO/content apps; dashboards & auth-gated apps favour Vite + TanStack Start."
+    },
+    {
+      "area": "Bundlers & Runtimes",
+      "status": "Faster",
+      "note": "Rust-based Rolldown slashes large builds; Bun handles rapid installs, tests, and edge scripts."
+    },
+    {
+      "area": "AI Coding Debt",
+      "status": "Rising",
+      "note": "Teams spend more review time auditing permissions, security holes, and bloated generated diffs."
+    }
+  ]
+}

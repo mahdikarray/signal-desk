@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Desk — Daily Tech, AI, Web Dev & Repo Skills</title>
+  <meta name="description" content="Daily briefing across IT & cybersecurity, AI model releases, web development, emerging technologies, GitHub agent skills, and tech videos.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#/today" class="brand" aria-label="Signal Desk home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M7 16V10M11.5 16V7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          <circle cx="16.25" cy="14" r="2.25" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Signal Desk</span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="#/today" class="nav-link" data-route="today">Today</a>
+        <a href="#/forecast" class="nav-link" data-route="forecast">Forecast</a>
+        <a href="#/feed" class="nav-link" data-route="feed">Feed</a>
+        <a href="#/models" class="nav-link" data-route="models">AI Models</a>
+        <a href="#/repos" class="nav-link" data-route="repos">Repo Skills</a>
+        <a href="#/videos" class="nav-link" data-route="videos">Videos</a>
+        <a href="#/sources" class="nav-link" data-route="sources">Sources</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-icon search-trigger" id="search-open-btn" aria-label="Quick search (slash or Ctrl+K)" title="Search (/)">
+          <span class="search-trigger-icon" id="search-icon-slot"></span>
+          <span class="search-trigger-label">Search</span>
+          <kbd class="kbd">/</kbd>
+        </button>
+
+        <button type="button" class="btn-icon" id="theme-toggle-btn" aria-label="Switch to dark theme" title="Toggle theme">
+          <span id="theme-icon-slot"></span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="refresh-btn">
+          <span class="btn-icon-inline" id="refresh-icon-slot"></span>
+          <span id="refresh-label">Refresh</span>
+        </button>
+
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-sheet">
+          <span id="menu-icon-slot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-sheet" id="mobile-nav-sheet" hidden>
+    <div class="mobile-sheet-backdrop" data-close-sheet></div>
+    <nav class="mobile-sheet-panel" aria-label="Mobile navigation">
+      <div class="mobile-sheet-head">
+        <span class="brand-name">Signal Desk</span>
+        <button type="button" class="btn-icon" data-close-sheet aria-label="Close navigation menu">
+          <span id="close-sheet-icon"></span>
+        </button>
+      </div>
+      <div class="mobile-sheet-links">
+        <a href="#/today" class="mobile-link" data-route="today">Today</a>
+        <a href="#/forecast" class="mobile-link" data-route="forecast">Forecast</a>
+        <a href="#/feed" class="mobile-link" data-route="feed">Feed</a>
+        <a href="#/models" class="mobile-link" data-route="models">AI Models</a>
+        <a href="#/repos" class="mobile-link" data-route="repos">Repo Skills</a>
+        <a href="#/videos" class="mobile-link" data-route="videos">Videos</a>
+        <a href="#/sources" class="mobile-link" data-route="sources">Sources</a>
+      </div>
+      <div class="mobile-sheet-footer">
+        <button type="button" class="btn btn-primary btn-block" id="mobile-refresh-btn">Refresh live feeds</button>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main" class="main" tabindex="-1">
+    <div class="container">
+      <div id="live-banner" class="notice-banner" role="status" aria-live="polite" hidden></div>
+      <div id="view-root" class="view-root"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="footer-status" class="mono-meta">Signal Desk · Local daily briefing</span>
+      <span class="footer-links">
+        <a href="#/sources">Manage sources</a>
+        <a href="/api/export?format=md" id="footer-export-md">Export Markdown</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Video modal (click-to-play, no autoplay) -->
+  <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="video"></div>
+    <div class="modal-dialog modal-video">
+      <div class="modal-head">
+        <div>
+          <h2 id="video-modal-title" class="modal-title">Video</h2>
+          <p id="video-modal-meta" class="modal-meta"></p>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="video" aria-label="Close video player">
+          <span id="video-close-icon"></span>
+        </button>
+      </div>
+      <div class="video-frame-wrap" id="video-frame-wrap"></div>
+      <div class="modal-body">
+        <p id="video-modal-summary" class="modal-summary"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="video-watched-btn">Mark watched</button>
+          <button type="button" class="btn btn-secondary" id="video-save-btn">Save</button>
+          <a id="video-external-link" class="btn btn-primary" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick search palette -->
+  <div class="modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="search"></div>
+    <div class="modal-dialog modal-search">
+      <div class="search-head">
+        <span class="search-head-icon" id="search-modal-icon"></span>
+        <label for="quick-search-input" class="sr-only" id="search-modal-title">Search stories, repos, models, and videos</label>
+        <input id="quick-search-input" type="search" class="search-input" placeholder="Search stories, AI models, repo skills, or videos…" autocomplete="off">
+        <button type="button" class="btn btn-ghost" data-close-modal="search">Esc</button>
+      </div>
+      <div class="search-results" id="quick-search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- BYO Career Profile editor modal (saves locally to gitignored data/profile.json) -->
+  <div class="modal" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="profile"></div>
+    <div class="modal-dialog modal-video">
+      <div class="modal-head">
+        <div>
+          <h2 id="profile-modal-title" class="modal-title">Edit career profile</h2>
+          <p class="modal-meta">Saved locally to <code class="mono">data/profile.json</code> (gitignored). Never sent anywhere.</p>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="profile" aria-label="Close profile editor">
+          <span id="profile-close-icon"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="profile-json-input">Profile JSON (matches <code class="mono">config/profile.example.json</code>)</label>
+          <textarea id="profile-json-input" class="input mono" rows="16" style="height:auto;padding:10px 12px;font-size:12px;line-height:1.45;resize:vertical;"></textarea>
+          <p id="profile-editor-error" class="field-error" role="alert" hidden></p>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <label class="btn btn-secondary" for="profile-file-input">Import .json</label>
+            <input id="profile-file-input" type="file" accept=".json,application/json" class="sr-only">
+            <button type="button" class="btn btn-secondary" id="profile-download-btn">Download JSON</button>
+            <button type="button" class="btn btn-danger" id="profile-reset-btn">Reset template</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="profile-save-btn">Save profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/seed-data.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

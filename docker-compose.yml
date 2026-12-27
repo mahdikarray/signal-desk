@@ -1,0 +1,13 @@
+services:
+  signal-desk:
+    build: .
+    ports:
+      - "4310:4310"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "4310"
+      GITHUB_TOKEN: "${GITHUB_TOKEN:-}"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    restart: unless-stopped

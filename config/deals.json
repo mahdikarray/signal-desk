@@ -1,0 +1,82 @@
+[
+  {
+    "id": "claude-2x-holiday",
+    "provider": "Anthropic Claude",
+    "type": "Limited promo",
+    "title": "2x Holiday Usage Multiplier",
+    "window": "Ends Jan 3, 2027 (4 PM PT)",
+    "priceLabel": "Automatic on paid plans",
+    "summary": "Usage counts half as much toward 5-hour and weekly rolling limits on Pro, Max, Ultra, Team, and Enterprise accounts created before Dec 21. API excluded; Sonnet 5.6 is default on Free.",
+    "url": "https://www.anthropic.com/"
+  },
+  {
+    "id": "google-ai-pro-student",
+    "provider": "Google AI Pro",
+    "type": "Limited promo",
+    "title": "12 Months Free for University Students",
+    "window": "Ends Dec 31, 2026",
+    "priceLabel": "$0 (12 mo)",
+    "summary": "Verified university students can claim 1 year of Google AI Pro free before Dec 31. Flagship Pixel and Galaxy hardware bundles also carry 6-month trials.",
+    "url": "https://one.google.com/"
+  },
+  {
+    "id": "google-antigravity-free",
+    "provider": "Google Antigravity",
+    "type": "Free tier",
+    "title": "Weekly Refreshed Agent Quotas",
+    "window": "Ongoing",
+    "priceLabel": "$0 baseline",
+    "summary": "Desktop app, IDE extensions, CLI, and mobile integration with weekly agent quotas and lightweight Gemini Helium included before paying for a plan.",
+    "url": "https://antigravity.google/"
+  },
+  {
+    "id": "kling-first-month",
+    "provider": "Kling AI",
+    "type": "Discount",
+    "title": "~30% Off First Month (Video Gen)",
+    "window": "Ongoing intro offer",
+    "priceLabel": "$6.99 Std / $25.99 Pro",
+    "summary": "First month drops to ~$6.99 Standard (renews ~$8.80, 660 credits) or ~$25.99 Pro (renews ~$32.56, 3,000 credits). Free tier gives watermarked daily login credits.",
+    "url": "https://kling.ai/"
+  },
+  {
+    "id": "deepseek-off-peak",
+    "provider": "DeepSeek API",
+    "type": "Discount",
+    "title": "50% Off-Peak + Cache Discounts",
+    "window": "Daily off-peak hours",
+    "priceLabel": "$0.15 / $0.60 Flash",
+    "summary": "V4.1 Flash drops to $0.15/$0.60 off-peak (cache hits ~$0.003-$0.006). V4 Pro drops from $1.32/$3.96 to $0.66/$1.98.",
+    "url": "https://www.deepseek.com/"
+  },
+  {
+    "id": "windsurf-vs-cursor",
+    "provider": "Windsurf vs Cursor",
+    "type": "Subscription",
+    "title": "Fast SWE-1.5 vs Multi-Model IDE",
+    "window": "Standard Dec 2026 plans",
+    "priceLabel": "$20 vs $8-$30/mo",
+    "summary": "Windsurf Pro ($20/mo) bundles ~950 tok/s SWE-1.5 Cascade editing. Cursor offers Plus ($8/mo), Premium ($30/mo), and multi-model routing across GPT, Claude, and Gemini.",
+    "url": "https://windsurf.com/"
+  },
+  {
+    "id": "openai-tier-ladder",
+    "provider": "OpenAI ChatGPT",
+    "type": "Subscription",
+    "title": "Free, Go ($8), Plus ($20), Pro ($100+)",
+    "window": "Standard Dec 2026 plans",
+    "priceLabel": "$0 - $500/mo",
+    "summary": "Free runs GPT-6 Luna; Go ($8) boosts uploads; Plus ($20) unlocks GPT-6 picker & Codex; Pro 100 removes 5-hour caps and includes monthly API credits. Annual billing saves ~17%.",
+    "url": "https://openai.com/pricing"
+  },
+  {
+    "id": "openrouter-passthrough",
+    "provider": "OpenRouter",
+    "type": "Free tier",
+    "title": "Pass-Through Multi-Model Routing",
+    "window": "Ongoing",
+    "priceLabel": "No markup coupons",
+    "summary": "No site-wide promo codes. Real savings come from routing triage/boilerplate to free or open-weight tiers and reserving Opus 5.6 / Astra for hard steps.",
+    "url": "https://openrouter.ai/"
+  }
+]

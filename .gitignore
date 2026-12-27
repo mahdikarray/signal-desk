@@ -1,0 +1,9 @@
+node_modules/
+.env
+data/user-state.json
+data/profile.json
+data/digest.json
+data/editions/
+public/js/seed-data.js
+.DS_Store
+*.log

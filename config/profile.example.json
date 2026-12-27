@@ -1,0 +1,140 @@
+{
+  "name": "Demo Developer Profile",
+  "title": "Full-Stack & AI Engineer (Template)",
+  "location": "Remote / Global",
+  "sourceFile": "config/profile.example.json",
+  "isTemplate": true,
+  "summary": "This is a generic sample profile. Click \"Edit profile\" to customize your own skills, resume highlights, target career paths, and project playbooks. Your personal edits save locally to data/profile.json (gitignored).",
+  "stackReadiness": [
+    { "area": "Full-Stack TS & Web", "score": 82, "market": "Strong", "note": "React, Next.js, Node.js, TypeScript, REST/WebSockets." },
+    { "area": "CI/CD & Containers", "score": 68, "market": "Solid", "note": "Docker, automated pipelines, tests, monitoring." },
+    { "area": "AI Agents & MCP", "score": 55, "market": "Rising", "note": "Tool calling, MCP servers, prompt guardrails." },
+    { "area": "Agent Evals & Routing", "score": 40, "market": "Gap", "note": "Automated evals, cost/quality multi-model routing." },
+    { "area": "Cloud K8s / IaC / OTel", "score": 38, "market": "Gap", "note": "Kubernetes, Terraform/OpenTofu, OpenTelemetry traces." },
+    { "area": "Local Open-Weight ML", "score": 30, "market": "2027 bet", "note": "Running quantized 7B-30B models via Ollama or vLLM." }
+  ],
+  "weeklyActions": [
+    {
+      "id": "demo-profile-setup",
+      "tag": "Start here",
+      "title": "Replace this template with your own CV/profile",
+      "detail": "Click Edit Profile on this page (or save data/profile.json) with your real skills, target roles, and current projects."
+    },
+    {
+      "id": "demo-model-router",
+      "tag": "Cost / Skill",
+      "title": "Test a 2-tier model router on a side project",
+      "detail": "Route routine classification or extraction to a low-cost Flash model and reserve frontier models for hard reasoning."
+    },
+    {
+      "id": "demo-mcp-eval",
+      "tag": "Security",
+      "title": "Audit installed agent skills and MCP servers",
+      "detail": "Run a security check (such as SkillSpector) and review tool permissions before loading community SKILL.md packs."
+    },
+    {
+      "id": "demo-ship-proof",
+      "tag": "Portfolio",
+      "title": "Ship one short public breakdown of a technical fix",
+      "detail": "Document a real bug, benchmark, or architecture trade-off in a README, blog post, or short demo clip."
+    }
+  ],
+  "careerPaths": [
+    {
+      "id": "path-ai-fullstack",
+      "name": "AI Product / Full-Stack Engineer",
+      "fit": 84,
+      "tag": "Fastest win",
+      "horizon": "2026-2029",
+      "whyYou": "Solid web fundamentals, TypeScript, APIs, and shipping speed transfer straight into AI-native apps.",
+      "newsSignal": "Teams are shifting from raw boilerplate coding to architecture, UX verification, and model integration.",
+      "gap": "Add automated evals, streaming latency budgets, and multi-model routing.",
+      "milestone": "Ship a small deployed app with live cost/latency telemetry and automated Playwright tests."
+    },
+    {
+      "id": "path-mcp-security",
+      "name": "Agent Tooling & MCP Security Engineer",
+      "fit": 76,
+      "tag": "Highest upside",
+      "horizon": "2026-2028",
+      "whyYou": "Growing demand for engineers who understand permissions, auth, sandboxing, and reliable API boundaries.",
+      "newsSignal": "Autonomous AI threats and MCP standardization are pushing security review into every developer workflow.",
+      "gap": "Learn OAuth 2.1 M2M auth, prompt-injection defense patterns, and static skill scanning.",
+      "milestone": "Build or harden one open-source MCP server with strict schema validation and security tests."
+    },
+    {
+      "id": "path-platform-infra",
+      "name": "Platform / Distributed AI Infra Engineer",
+      "fit": 68,
+      "tag": "Remote EU/US",
+      "horizon": "2026-2030",
+      "whyYou": "Container, CI/CD, caching, and database skills underpin reliable production AI workloads.",
+      "newsSignal": "Hybrid cloud adoption and compute/power constraints elevate observability and FinOps.",
+      "gap": "Add Kubernetes, Terraform/OpenTofu, OpenTelemetry, and GPU/local inference serving.",
+      "milestone": "Deploy an app + Redis cache + model router with OTel traces and cost dashboards."
+    },
+    {
+      "id": "path-indie-studio",
+      "name": "Independent Builder / Technical Freelancer",
+      "fit": 79,
+      "tag": "Immediate revenue",
+      "horizon": "Now - 2027",
+      "whyYou": "AI coding agents let one strong engineer deliver full products, automations, and sites rapidly.",
+      "newsSignal": "SMBs want practical workflow automation, internal tools, and fast multilingual web experiences.",
+      "gap": "Productize repeatable templates, scope clearly, and build consistent public distribution.",
+      "milestone": "Package one reusable starter kit or automation service with a clear landing page and demo."
+    }
+  ],
+  "upgradeRoadmap": [
+    { "priority": "Critical", "skill": "Agent Evals & Multi-Model Routing", "est": "2-3 weeks", "reason": "Turn API price drops and quality differences into measurable engineering decisions.", "proof": "Eval harness comparing a frontier model against a fast budget model." },
+    { "priority": "Critical", "skill": "Kubernetes + Terraform + OpenTelemetry", "est": "4-6 weeks", "reason": "Most senior backend and platform job specs expect IaC and distributed tracing.", "proof": "Terraform-provisioned cluster demo with OTel traces." },
+    { "priority": "High", "skill": "MCP Auth (OAuth 2.1) & Sandboxing", "est": "1-2 weeks", "reason": "Follows the evolving open MCP specification for safe tool access.", "proof": "Reference MCP server with scoped permissions and CI tests." },
+    { "priority": "High", "skill": "Local Open-Weight Inference (Ollama / vLLM)", "est": "2 weeks", "reason": "Supports privacy-sensitive workloads and offline/edge experiments.", "proof": "Benchmarked local inference API with caching and tok/s chart." }
+  ],
+  "predictions": [
+    { "title": "MCP & skill supply-chain security matures", "confidence": "High", "horizon": "H1 2027", "detail": "Auditing third-party MCP servers and community SKILL.md packs becomes standard team hygiene." },
+    { "title": "Multi-model routing replaces single-vendor lock-in", "confidence": "High", "horizon": "2027", "detail": "Wide price gaps between frontier reasoning models and fast flash/open models drive tiered routing." },
+    { "title": "Web devs shift toward architecture & verification", "confidence": "High", "horizon": "2027", "detail": "Code generation gets cheap; debugging, performance, security, and UX judgment stay scarce." },
+    { "title": "Edge & hardware-connected agents spread", "confidence": "Medium", "horizon": "Late 2027", "detail": "Low-cost microcontrollers and local NPUs make physical automation accessible to indie devs." }
+  ],
+  "recommendedSkills": [
+    { "id": "rec-anthropic-skills", "name": "anthropics/skills", "role": "MCP & Builder", "useFor": "Reference SKILL.md structure and mcp-builder workflows for agent tools.", "installCmd": "npx skills add anthropics/skills", "url": "https://github.com/anthropics/skills" },
+    { "id": "rec-skillspector", "name": "NVIDIA/SkillSpector", "role": "Security", "useFor": "Scan community skills for prompt injections, exfiltration, and unsafe hooks.", "installCmd": "git clone https://github.com/NVIDIA/SkillSpector.git", "url": "https://github.com/NVIDIA/SkillSpector" },
+    { "id": "rec-uiux-promax", "name": "nextlevelbuilder/ui-ux-pro-max-skill", "role": "UI & UX", "useFor": "Accessible color tokens, chart rules, contrast checks, and responsive layouts.", "installCmd": "npx skills add nextlevelbuilder/ui-ux-pro-max-skill", "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" },
+    { "id": "rec-taste", "name": "Leonxlnx/taste-skill", "role": "UI & UX", "useFor": "Art direction and real-browser screenshot inspection loops.", "installCmd": "npx skills add Leonxlnx/taste-skill", "url": "https://github.com/Leonxlnx/taste-skill" },
+    { "id": "rec-superpowers", "name": "obra/superpowers", "role": "Planning & QA", "useFor": "Structured planning and verification workflows before coding edits.", "installCmd": "npx skills add obra/superpowers", "url": "https://github.com/obra/superpowers" },
+    { "id": "rec-gstack", "name": "garrytan/gstack", "role": "Planning & QA", "useFor": "Automated PR review, browser QA evidence, and destructive-command guards.", "installCmd": "npx skills add garrytan/gstack", "url": "https://github.com/garrytan/gstack" },
+    { "id": "rec-mattpocock", "name": "mattpocock/skills", "role": "TypeScript", "useFor": "TypeScript engineering and refactoring workflows.", "installCmd": "npx skills add mattpocock/skills", "url": "https://github.com/mattpocock/skills" },
+    { "id": "rec-mcp-inspector", "name": "MCP Inspector CLI", "role": "MCP & Builder", "useFor": "Interactive testing and debugging of MCP servers and auth flows.", "installCmd": "npx @modelcontextprotocol/inspector", "url": "https://modelcontextprotocol.io/" }
+  ],
+  "projectPlaybooks": [
+    {
+      "id": "proj-flagship-web",
+      "name": "Your Flagship Web / SaaS App",
+      "group": "AI / Web Apps",
+      "status": "Template example",
+      "useStack": "ui-ux-pro-max-skill, taste-skill, Playwright MCP, multi-model routing",
+      "improvements": [
+        "Add automated Playwright E2E checks and Core Web Vitals budgets on every pull request.",
+        "Route low-complexity LLM calls to a budget Flash/open-weight model with caching.",
+        "Document measurable outcomes (latency, conversion, or cost saved) in the project README."
+      ],
+      "quickWin": "Add one visible cost/latency metric and a clean demo GIF to your repo landing page.",
+      "url": "https://github.com/"
+    },
+    {
+      "id": "proj-oss-mcp",
+      "name": "Your Open-Source / Agent Tool",
+      "group": "Open Source",
+      "status": "Template example",
+      "useStack": "anthropics/skills (mcp-builder), NVIDIA/SkillSpector, obra/superpowers, MCP Inspector",
+      "improvements": [
+        "Add strict input schema validation, least-privilege auth, and security regression tests.",
+        "Include a copy-paste install command and example config so new users succeed in under 2 minutes.",
+        "Automate unit tests and config validation in GitHub Actions."
+      ],
+      "quickWin": "Publish a short changelog or architecture diagram showing what problem your tool solves.",
+      "url": "https://github.com/"
+    }
+  ]
+}

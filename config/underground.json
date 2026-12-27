@@ -1,0 +1,68 @@
+[
+  {
+    "id": "onehumanbeing/esp32-iphone-agent",
+    "name": "onehumanbeing/esp32-iphone-agent",
+    "category": "Edge Hardware AI",
+    "signal": "Early breakout",
+    "language": "C++ / Python",
+    "whyFuture": "Control an unmodified physical iPhone using a $7 ESP32 chip (AirPlay vision + USB HID input). Bypasses heavy mobile APIs and jailbreaks.",
+    "cvMatch": "Hardware + LLM Agents",
+    "installCmd": "git clone https://github.com/onehumanbeing/esp32-iphone-agent.git",
+    "url": "https://github.com/onehumanbeing/esp32-iphone-agent"
+  },
+  {
+    "id": "netease-youdao/LobsterAI",
+    "name": "netease-youdao/LobsterAI",
+    "category": "Local-First Agent",
+    "signal": "Rising fast",
+    "language": "TypeScript / Python",
+    "whyFuture": "Desktop agent powered by DeepSeek Harness bridging local Office/browser control with Telegram, Discord, and Feishu.",
+    "cvMatch": "TypeScript + MCP",
+    "installCmd": "git clone https://github.com/netease-youdao/LobsterAI.git",
+    "url": "https://github.com/netease-youdao/LobsterAI"
+  },
+  {
+    "id": "stablyai/orca",
+    "name": "stablyai/orca",
+    "category": "Agent Fleet",
+    "signal": "High momentum",
+    "language": "TypeScript",
+    "whyFuture": "Coordinates fleets of CLI coding agents (Claude Code, Codex, Grok) across desktop, mobile, and remote runtimes.",
+    "cvMatch": "TypeScript + Multi-Agent",
+    "installCmd": "git clone https://github.com/stablyai/orca.git",
+    "url": "https://github.com/stablyai/orca"
+  },
+  {
+    "id": "mutonby/openshorts",
+    "name": "mutonby/openshorts",
+    "category": "Media + MCP",
+    "signal": "Underground gem",
+    "language": "Python / Docker",
+    "whyFuture": "Self-hosted open-source vertical short-video generator (face tracking, dubbing, captions) with native MCP server support.",
+    "cvMatch": "Docker + MCP",
+    "installCmd": "git clone https://github.com/mutonby/openshorts.git",
+    "url": "https://github.com/mutonby/openshorts"
+  },
+  {
+    "id": "eclipse-theia/theia",
+    "name": "eclipse-theia/theia",
+    "category": "Open IDE Harness",
+    "signal": "Enterprise bet",
+    "language": "TypeScript",
+    "whyFuture": "Theia AI provides a vendor-neutral, open-source MCP-native foundation for building custom team IDEs beyond proprietary editors.",
+    "cvMatch": "TypeScript + MCP",
+    "installCmd": "git clone https://github.com/eclipse-theia/theia.git",
+    "url": "https://github.com/eclipse-theia/theia"
+  },
+  {
+    "id": "modelcontextprotocol/roadmap-2027",
+    "name": "MCP 2027 Spec (Linux Foundation)",
+    "category": "Protocol Standard",
+    "signal": "Watch closely",
+    "language": "Spec / Auth",
+    "whyFuture": "Progressive tool discovery, standardized multimodal tool outputs, and OAuth 2.1 machine-to-machine auth. Key standard for MCP server security.",
+    "cvMatch": "MCP Security & Auth",
+    "installCmd": "npx @modelcontextprotocol/inspector",
+    "url": "https://modelcontextprotocol.io/"
+  }
+]

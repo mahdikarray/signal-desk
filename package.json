@@ -1,0 +1,27 @@
+{
+  "name": "signal-desk",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Zero-dependency, zero-API-key daily developer intelligence desk: IT/AI/web/tech news, YouTube videos, creators, GitHub trending agent skills, underground radar, AI model pricing & deals, and BYO-profile career forecasting.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs",
+    "refresh": "node scripts/collector.mjs --write",
+    "test": "node --test tests/collector.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "news-aggregator",
+    "rss-reader",
+    "developer-dashboard",
+    "ai-models",
+    "mcp",
+    "agent-skills",
+    "github-trending",
+    "self-hosted",
+    "zero-dependency"
+  ]
+}
